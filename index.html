@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#6758e8">
+  <title>ResourceRescue | Community support</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <a class="brand" href="#"><span class="brand-mark">✦</span><span>Resource<span class="brand-light">Rescue</span></span></a>
+      <div class="side-label">WORKSPACE</div>
+      <a class="nav-item active" href="#dashboard"><span>▦</span> Dashboard</a>
+      <a class="nav-item" href="#resources"><span>◇</span> Resources</a>
+      <a class="nav-item" href="#requests"><span>↗</span> My requests</a>
+      <a class="nav-item" href="#updates"><span>◷</span> Updates <i class="dot"></i></a>
+      <div class="sidebar-bottom">
+        <div class="help-card">
+          <div class="help-icon">?</div>
+          <strong>Need a hand?</strong>
+          <p>Find support and useful community resources.</p>
+          <a href="#resources">Explore resources →</a>
+        </div>
+        <div class="profile">
+          <div class="avatar">RR</div>
+          <div><strong id="profileName">Guest user</strong><small id="profileEmail">Welcome</small></div>
+          <button class="logout" id="signOutBtn" title="Sign out" hidden>↪</button>
+        </div>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <div class="crumb">Workspace <span>/</span> <b>Dashboard</b></div>
+        <div class="top-actions"><span class="status"><i></i> Demo workspace</span><button class="sign-in-top" id="openLogin">Sign in</button></div>
+      </header>
+
+      <section class="welcome" id="dashboard">
+        <div>
+          <div class="eyebrow">COMMUNITY • CONNECTION • CARE</div>
+          <h1>Small help.<br><span>Big difference.</span></h1>
+          <p class="welcome-copy">A simple place to discover resources, request support, and make community help easier to find.</p>
+          <a class="primary-btn" href="#resources">Explore resources <span>→</span></a>
+        </div>
+        <div class="hero-art" aria-label="Illustration of community support">
+          <div class="sun"></div><div class="orbit orbit-one"></div><div class="orbit orbit-two"></div>
+          <div class="hero-card card-one"><span>♡</span><b>People first</b><small>Support that connects</small></div>
+          <div class="hero-card card-two"><span>✦</span><b>Local resources</b><small>Help within reach</small></div>
+          <div class="hero-person">☺</div>
+          <div class="spark spark-a">✦</div><div class="spark spark-b">✧</div>
+        </div>
+      </section>
+
+      <section class="stats-grid">
+        <article class="stat-card"><div class="stat-icon purple">◇</div><div><small>Resources listed</small><strong>24</strong><span class="stat-note">Ready to explore</span></div></article>
+        <article class="stat-card"><div class="stat-icon orange">♡</div><div><small>Community partners</small><strong>08</strong><span class="stat-note">Working together</span></div></article>
+        <article class="stat-card"><div class="stat-icon mint">↗</div><div><small>Your requests</small><strong id="requestCount">00</strong><span class="stat-note">Submitted on this device</span></div></article>
+      </section>
+
+      <section class="section" id="resources">
+        <div class="section-heading"><div><div class="eyebrow">DISCOVER</div><h2>Explore resources</h2><p>Browse a few example categories to get started.</p></div><span class="section-pill">4 categories</span></div>
+        <div class="resource-grid">
+          <article class="resource-card"><div class="resource-emoji food">🥗</div><div class="resource-tag">ESSENTIALS</div><h3>Food support</h3><p>Find food banks, meal support, and community kitchens.</p><a href="#requests" data-category="Food support">Request support <span>→</span></a></article>
+          <article class="resource-card"><div class="resource-emoji care">🩺</div><div class="resource-tag">WELLBEING</div><h3>Health & care</h3><p>Explore basic care information and local support options.</p><a href="#requests" data-category="Health & care">Request support <span>→</span></a></article>
+          <article class="resource-card"><div class="resource-emoji learn">📚</div><div class="resource-tag">GROWTH</div><h3>Learning</h3><p>Discover learning materials, guidance, and skill support.</p><a href="#requests" data-category="Learning">Request support <span>→</span></a></article>
+          <article class="resource-card"><div class="resource-emoji shelter">🏡</div><div class="resource-tag">COMMUNITY</div><h3>Community help</h3><p>Connect with local initiatives and general assistance.</p><a href="#requests" data-category="Community help">Request support <span>→</span></a></article>
+        </div>
+      </section>
+
+      <section class="bottom-grid">
+        <div class="panel request-panel" id="requests">
+          <div class="section-heading compact"><div><div class="eyebrow">LET US KNOW</div><h2>Make a request</h2><p>Submit a demo request saved in this browser.</p></div><span class="panel-icon">✎</span></div>
+          <form id="requestForm">
+            <label for="category">What do you need?</label>
+            <select id="category" required><option value="">Choose a category</option><option>Food support</option><option>Health & care</option><option>Learning</option><option>Community help</option></select>
+            <label for="details">A few details</label>
+            <textarea id="details" rows="3" placeholder="Briefly describe what support you are looking for..." required></textarea>
+            <div class="request-tools"><button class="secondary-btn" id="analyzeRequest" type="button">✦ Analyze my request</button><span class="tool-hint">Smart assistant • No API needed</span></div>
+            <div class="analysis-result" id="analysisResult" hidden aria-live="polite"></div>
+            <button class="primary-btn form-btn" type="submit">Submit request <span>→</span></button>
+            <p class="form-message" id="formMessage" role="status"></p>
+          </form>
+        </div>
+        <div class="panel updates-panel" id="updates">
+          <div class="section-heading compact"><div><div class="eyebrow">STAY IN THE LOOP</div><h2>Latest updates</h2><p>Example activity for your demo.</p></div><span class="panel-icon">◷</span></div>
+          <div class="update-row"><div class="update-bullet violet">✦</div><div><strong>Welcome to ResourceRescue</strong><p>Your community dashboard is ready.</p><small>Just now</small></div></div>
+          <div class="update-row"><div class="update-bullet peach">♡</div><div><strong>Explore the resource categories</strong><p>Choose a category that matches your needs.</p><small>Today</small></div></div>
+          <div class="update-row"><div class="update-bullet green">✓</div><div><strong>Demo mode is active</strong><p>Requests are stored only in this browser.</p><small>Today</small></div></div>
+        </div>
+      </section>
+      <section class="section smart-section" id="smartHelp">
+        <div class="section-heading"><div><div class="eyebrow">SMART SUPPORT</div><h2>Suggested resource matches</h2><p>Demo suggestions based on your latest request and its category.</p></div><span class="section-pill">Smart matching</span></div>
+        <div class="match-grid" id="matchResults"><article class="match-card match-empty"><div class="match-icon">✦</div><strong>Your matches will appear here</strong><p>Describe what you need and select “Analyze my request” to see relevant suggestions.</p></article></div>
+        <p class="demo-note">These are illustrative sample listings, not verified or live donor offers. Contact details and availability must be confirmed independently.</p>
+      </section>
+      <footer>Made for stronger communities <span>✦</span> ResourceRescue demo</footer>
+    </main>
+  </div>
+
+  <div class="modal-backdrop" id="loginModal" hidden>
+    <div class="modal">
+      <button class="modal-close" id="closeLogin" aria-label="Close">×</button>
+      <div class="modal-logo">✦</div><div class="eyebrow">WELCOME BACK</div><h2>Sign in to your space</h2>
+      <p class="modal-copy">Demo sign-in only. No account or database is required.</p>
+      <form id="loginForm">
+        <label for="email">Email address</label><input id="email" type="email" placeholder="you@example.com" required>
+        <label for="password">Password</label><input id="password" type="password" placeholder="Enter any password" required>
+        <button class="primary-btn form-btn" type="submit">Continue <span>→</span></button>
+        <p class="form-message" id="loginMessage" role="status"></p>
+      </form>
+    </div>
+  </div>
+  <button class="chat-launcher" id="chatLauncher" aria-label="Open RescueBot chat">✦ <span>Ask RescueBot</span></button>
+  <section class="chat-panel" id="chatPanel" aria-label="RescueBot assistant" hidden>
+    <header class="chat-header"><div class="chat-avatar">✦</div><div><strong>RescueBot</strong><small>Resource Rescue smart assistant</small></div><button id="closeChat" class="chat-close" aria-label="Close chat">×</button></header>
+    <div class="chat-disclaimer">I use built-in guidance and keyword matching. I am not a live AI service or emergency service.</div>
+    <div class="chat-messages" id="chatMessages"><div class="chat-bubble bot">Hi! I'm RescueBot. I can help you find the right support category, explain how to make a request, or suggest next steps. What do you need help with?</div></div>
+    <form class="chat-form" id="chatForm"><input id="chatInput" type="text" placeholder="Type your question..." autocomplete="off" required><button type="submit" aria-label="Send message">➤</button></form>
+  </section>
+  <script src="/app.js"></script>
+</body>
+</html>

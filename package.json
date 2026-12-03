@@ -1,0 +1,11 @@
+{
+  "name": "resourcerescue-simple",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Simple ResourceRescue website using Node.js only (no database)",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js"
+  }
+}
